@@ -292,6 +292,11 @@
     .pf-modal-player iframe {
       position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
     }
+    /* Self-hosted films play in a native player */
+    .pf-modal-player video {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      object-fit: contain; background: #000;
+    }
 
     /* ---- Mode toggle (Cinematography / Creative Direction / Developer) ---- */
     .pf-toggle {
@@ -668,9 +673,9 @@
     <!-- Featured reel -->
     <section class="pf-featured" aria-label="Cinematography showreel">
       <button class="pf-tile" type="button"
-              data-embed="https://player.vimeo.com/video/658473014?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=1"
+              data-video="https://storage.googleapis.com/jmcshane-portfolio-media/films/showreel-1080p-v1.mp4"
               aria-label="Play Cinematography Showreel">
-        <img src="https://i.vimeocdn.com/video/1329765945-d55c25e96f11ba6c1f6ff9ef05a6ae68992f528741c4cc5fcbfc010ca22e3331-d_1280?region=us"
+        <img src="thumbnails/showreel.webp"
              alt="Cinematography showreel by James McShane" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high" />
         <span class="pf-meta"><span class="pf-cat">Reel</span><span class="pf-title">Cinematography Showreel</span></span>
       </button>
@@ -742,9 +747,9 @@
       </button>
 
       <button class="pf-tile" type="button"
-              data-embed="https://player.vimeo.com/video/603676670?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=1"
+              data-video="https://storage.googleapis.com/jmcshane-portfolio-media/films/the-green-1080p-v1.mp4"
               aria-label="Play The Green, official teaser">
-        <img src="https://i.vimeocdn.com/video/1239957999-9ac326cfed490eaad7a3635d076201d6d04ae1e987e0e9527616235bf74ecdfa-d_1280?region=us" alt="The Green, official teaser" width="1280" height="720" loading="lazy" decoding="async" />
+        <img src="thumbnails/the-green.webp" alt="The Green, official teaser" width="1280" height="720" loading="lazy" decoding="async" />
         <span class="pf-meta"><span class="pf-cat">Short Film &middot; Teaser</span><span class="pf-title">The Green</span></span>
       </button>
 
@@ -770,9 +775,9 @@
       </button>
 
       <button class="pf-tile" type="button"
-              data-embed="https://player.vimeo.com/video/900645674?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=1"
+              data-video="https://storage.googleapis.com/jmcshane-portfolio-media/films/uspa-spring-1080p-v1.mp4"
               aria-label="Play USPA Spring">
-        <img src="https://i.vimeocdn.com/video/1811849510-27c5f7120e589c7f859a53779a21e7fb905ccdb7965e68347db7507143eb3417-d_1280?region=us" alt="USPA Spring" width="1280" height="720" loading="lazy" decoding="async" />
+        <img src="thumbnails/uspa-spring.webp" alt="USPA Spring" width="1280" height="720" loading="lazy" decoding="async" />
         <span class="pf-meta"><span class="pf-cat">Commercial</span><span class="pf-title">USPA: Spring</span></span>
       </button>
 
@@ -1414,10 +1419,26 @@
           return txt.value;
         }
 
+        function clearPlayer() {
+          var playing = player.querySelector('video');
+          if (playing) {
+            playing.pause();
+            playing.removeAttribute('src');
+            playing.load();
+          }
+          player.innerHTML = '';
+        }
+
+        function showModal() {
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
         function openModal(embedUrl, titleText) {
           if (!embedUrl) return;
           var cleanUrl = decodeHtmlEntities(embedUrl);
-          player.innerHTML = '';
+          clearPlayer();
           var iframe = document.createElement('iframe');
           iframe.src = cleanUrl;
           iframe.title = titleText || 'Video player';
@@ -1425,25 +1446,46 @@
           iframe.setAttribute('allowfullscreen', '');
           iframe.setAttribute('frameborder', '0');
           player.appendChild(iframe);
-          modal.classList.add('is-open');
-          modal.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
+          showModal();
+        }
+
+        // Self-hosted films: a native player instead of a provider embed.
+        function openVideo(videoUrl, titleText, posterUrl) {
+          if (!videoUrl) return;
+          clearPlayer();
+          var video = document.createElement('video');
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = 'metadata';
+          video.setAttribute('aria-label', titleText || 'Video player');
+          if (posterUrl) video.poster = posterUrl;
+          video.src = videoUrl;
+          player.appendChild(video);
+          showModal();
+          var started = video.play();
+          if (started && started.catch) started.catch(function () {});
         }
 
         function closeModal() {
           modal.classList.remove('is-open');
           modal.setAttribute('aria-hidden', 'true');
-          player.innerHTML = '';
+          clearPlayer();
           document.body.style.overflow = '';
         }
 
         document.querySelectorAll('.pf-tile').forEach(function (tile) {
           var embed = tile.getAttribute('data-embed');
-          if (!embed) return;
+          var hosted = tile.getAttribute('data-video');
+          if (!embed && !hosted) return;
           tile.addEventListener('click', function (e) {
             e.preventDefault();
             var title = tile.getAttribute('aria-label') || 'Cinematography work';
-            openModal(embed, title);
+            if (hosted) {
+              var still = tile.querySelector('img');
+              openVideo(hosted, title, still ? still.currentSrc || still.src : '');
+            } else {
+              openModal(embed, title);
+            }
           });
         });
 
