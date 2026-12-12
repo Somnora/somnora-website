@@ -1,0 +1,474 @@
+/* Portfolio copy adapted from James's existing portfolio. See evidence/content-notes.md. */
+(function () {
+  "use strict";
+
+  const yt = (id, start = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start ? `&start=${start}` : ""}`;
+  const vi = (id) => `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
+  const ytLink = (id) => `https://www.youtube.com/watch?v=${id}`;
+  // Self-hosted masters, re-encoded for the web. See "Self-hosted video" in README.md.
+  const hosted = (file) => `https://storage.googleapis.com/jmcshane-portfolio-media/films/${file}`;
+  // Film stills shown in a strip under the player, numbered in film order: assets/stills/<id>/NN.webp (1920 wide)
+  // with NN-t.webp (480 wide) for the strip. Each entry is the still's alt text. See "Stills" in README.md.
+  const stills = (id, alts) => alts.map((alt, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    return { thumb: `assets/stills/${id}/${n}-t.webp`, full: `assets/stills/${id}/${n}.webp`, alt };
+  });
+  const film = (data) => ({ role: "Cinematography", preview: null, ...data });
+  const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
+  const project = (data) => ({ role: "Design & development", details: [], stack: [], links: [], url: null, ...data });
+
+  window.PORTFOLIO = {
+    reel: film({
+      id: "showreel", title: "Cinematography Showreel", client: "James McShane", category: "Showreel",
+      description: "A selection of moments from my work behind the camera.",
+      image: "assets/images/showreel.webp",
+      video: hosted("showreel-1080p-v1.mp4"), embed: null, url: null
+    }),
+
+    films: [
+      film({
+        id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Peacock", category: "Concert film / Documentary",
+        role: "Documentary Cinematographer",
+        description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",
+        image: "assets/images/eternal-sunshine-tour.webp", embed: yt("5i9ijB3s0nk"), url: ytLink("5i9ijB3s0nk"),
+        stillsLabel: "Stills from the documentary",
+        stills: stills("eternal-sunshine-tour", [
+          "Ariana Grande in a headband and black sweater, mid-conversation at rehearsal",
+          "Choreographer Will Loftis hugs Ariana Grande at a rehearsal table",
+          "Dancers run choreography on the rehearsal floor beside the tour's catwalk stage",
+          "Ariana Grande listens across a table, fingers at her lips, as a collaborator talks",
+          "Ariana Grande rehearses with a microphone, framed through a gap with her reflection beside her",
+          "Ariana Grande in a cap and work jacket at a diner booth",
+          "Ariana Grande smiles up from a diner booth, holding a coffee mug",
+          "Ariana Grande at a keyboard on a pink-lit rehearsal stage",
+          "Ariana Grande is fitted in a silver sequined dress",
+          "Ariana Grande in profile in a beaded black gown at a fitting",
+          "Ariana Grande crouches in a white floral gown, seen through a gap in fitting-room curtains",
+          "Ariana Grande is laced into a black strapless dress during a fitting",
+          "Ariana Grande in a cream lace dress and red-soled boots, seen between fitting-room curtains",
+          "A closer view of the cream lace dress fitting between the curtains",
+          "Ariana Grande, eyes closed, in a long hug at rehearsal",
+          "Ariana Grande raises an arm to wave across a rehearsal hall",
+          "The costume team fits a dancer's top with clear wrap",
+          "Ariana Grande, in glasses, feeds a treat to her dog on the couch",
+          "Ariana Grande on a phone call at a bathroom mirror, in glasses and a cat sweatshirt",
+          "Ariana Grande and a collaborator sit on the floor, reflected in a dressing-room mirror",
+          "Ariana Grande, hand at her mouth, watching in the dressing-room mirror",
+          "Ariana Grande in a pink cardigan, mid-sentence, with her team reflected in a mirror behind her",
+          "Ariana Grande on a couch in a petal hoodie, looking up as she talks",
+          "Ariana Grande sits on the stage edge singing into a microphone, purple light below",
+          "Ariana Grande sits on the floor applying lotion beside a red bag with her name on it",
+          "Ariana Grande rehearses choreography with dancers in a gym",
+          "Ariana Grande and dancers mark choreography in the rehearsal gym",
+          "A choreographer spreads his arms as dancers huddle",
+          "A choreographer directs dancers posed across the gym floor",
+          "Ariana Grande and the dancers sit on the floor, listening to a choreographer",
+          "The dancers and Ariana Grande sit facing a choreographer, a wider view",
+          "Ariana Grande wipes her eyes, sitting under a lamp",
+          "A choreographer in a white cap smiles, in-ear monitors around his neck",
+          "A choreographer in a white cap laughs, leaning in",
+          "Ariana Grande, seen from behind, looks down the catwalk across an empty arena",
+          "Ariana Grande lies on the stage floor as a choreographer leans over her, a red laser line beside them",
+          "Ariana Grande, in a white dress, holds a girl's hand on a misty set as the crew watches",
+          "Ariana Grande talks with a friend on a pink-lit bed set",
+          "Ariana Grande points to costume sketches on a fitting board",
+          "A member of the team, hood up, laughs on a call",
+          "Ariana Grande in a black lace dress, walking into her dressing room",
+          "Ariana Grande under purple stage light, in a lace choker",
+          "The arena from high in the stands, Ariana Grande on the lit catwalk and the big screen above",
+          "Ariana Grande alone in a spotlight at the end of the catwalk, the arena dark",
+          "Ariana Grande kneels on stage in a white gown, singing into the dark arena",
+          "Ariana Grande, in a white dress, smiles holding a mug backstage",
+          "Ariana Grande talks from a couch in a meeting, a collaborator listening beside her",
+          "A collaborator in a cap describes a shot with both hands",
+          "A collaborator in a cap laughs from an armchair",
+          "The flooded dentist's-office set, camera crane at right",
+          "Ariana Grande, in a dentist's chair on a flooded set, high-fives a crew member",
+          "Ariana Grande greets a beaming security guard in the backstage hallway",
+          "Ariana Grande and a security guard bump fists in the hallway",
+          "Ariana Grande, in a bucket hat, talks with a guest in her dressing room",
+          "Ariana Grande walks backstage with her crew after the show",
+          "Ariana Grande and the team stack hands before the show",
+          "The pre-show huddle, hands in, Ariana Grande laughing"
+        ])
+      }),
+      film({
+        id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
+        role: "Additional Cinematography",
+        description: "A Netflix documentary on Maria Bamford and the mental health journey behind her comedy.",
+        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k")
+      }),
+      film({
+        id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
+        role: "Creative Producer & VR Cinematographer",
+        description: "Khalid's music brought into an immersive, spatial world.",
+        image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null,
+        // The VR180 cut plays in a look-around player; the flat video above is its fallback without WebGL.
+        vr: { src: hosted("khalid-nah-vr180-v1.mp4"), fov: [180, 180] },
+        links: [{ label: "Watch in VR on YouTube", url: ytLink("8RtgEpz_wa8") }]
+      }),
+      film({
+        id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
+        role: "Cinematographer",
+        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
+        image: "assets/images/pike-county.webp?v=20261208l",
+        embed: vi("263682306"), url: "https://vimeo.com/263682306"
+      }),
+      film({
+        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "A narrative short directed by Charles Taylor Goubeaud.",
+        image: "assets/images/charlie-cheddars.webp",
+        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
+        role: "Cinematographer / Editor",
+        description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
+        image: "assets/images/fila-fusion.webp",
+        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
+        image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
+      }),
+      film({
+        id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
+        image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
+      }),
+      film({
+        id: "pj-morton", title: "Bring It On Home to Me", client: "PJ Morton", category: "Music video",
+        role: "Director and Cinematographer",
+        description: "PJ Morton with BJ The Chicago Kid, Kenyon Dixon and Charlie Bereal, for Morton Records.",
+        image: "assets/images/pj-morton.webp",
+        video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "the-green", title: "The Green", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "The official teaser for The Green.",
+        image: "assets/images/the-green.webp",
+        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
+        role: "Aerial & Action Cinematographer / Technical Producer",
+        description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
+        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4")
+      }),
+      film({
+        id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
+        role: "Behind-the-scenes cinematography",
+        description: "Behind the scenes of Ariana Grande's music video.",
+        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
+        role: "Cinematographer",
+        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
+      }),
+      film({
+        id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
+        role: "Cinematographer",
+        description: "Music video for Dos, directed by Tabiyus.",
+        image: "assets/images/no-looking-back-preview.webp",
+        video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "not-ur-girl", title: "Not Ur Girl", client: "G2G", category: "Music video",
+        role: "Cinematographer",
+        description: "Music video for G2G, directed by Logan Shroyer.",
+        image: "assets/images/not-ur-girl-preview.webp",
+        video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
+        role: "Cinematographer",
+        description: "A spring campaign spot for U.S. Polo Assn.",
+        image: "assets/images/uspa-spring.webp",
+        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "simply-complicated", title: "Simply Complicated", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Demi Lovato's 2017 YouTube Originals documentary.",
+        image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
+      }),
+      film({
+        id: "a-matter-of-time", title: "A Matter of Time", client: "BRKLY Media", category: "Documentary",
+        role: "Cinematographer",
+        description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
+        image: "assets/images/a-matter-of-time.webp?v=20261209p",
+        // The Vimeo cut is password protected and James chose to show the password (2026-12-09). It is not embedded:
+        // inside another site's page Vimeo's password check fails in Brave and Safari, which block the cookies it needs.
+        url: "https://vimeo.com/953188540", password: "AMOT2025",
+        links: [{ label: "Watch on Vimeo", url: "https://vimeo.com/953188540" }, { label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
+      }),
+      film({
+        id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
+        role: "Cinematographer",
+        description: "A Lauten Audio session film with Ilan Rubin at Studio 606, featuring Darrell Thorp and Johan Svala.",
+        image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s"
+      }),
+      film({
+        id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
+        role: "Additional Cinematography",
+        description: "Peacock's documentary series on survivors of abuse in Amish communities.",
+        image: "assets/images/sins-of-the-amish.webp?v=20261208l", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
+      }),
+      film({
+        id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
+        role: "Cinematographer",
+        description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
+        image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc")
+      }),
+      film({
+        id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
+        role: "Cinematographer",
+        description: "Music video for The Code.",
+        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY")
+      }),
+      film({
+        id: "with-interest", title: "With Interest", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "A comedy short written and directed by Aaron Dominguez, about a small-time mob debt collector who wants to do stand-up.",
+        image: "assets/images/with-interest.webp"
+      }),
+      film({
+        id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
+        role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
+        description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
+        image: "assets/images/king-of-the-con.webp?v=20261208l",
+        links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
+      }),
+      film({
+        id: "joey-waronker", title: "At Home with Joey Waronker", client: "Lauten Audio", category: "Session film",
+        role: "Cinematographer",
+        description: "Lauten Audio at home with Joey Waronker, drummer for Beck, Roger Waters and R.E.M., tracking drums in his Los Angeles home studio.",
+        image: "assets/images/joey-waronker-preview.webp?v=20261209h", embed: yt("H1oho38jmGk"), url: ytLink("H1oho38jmGk")
+      }),
+      film({
+        id: "nfl-huddle-for-100", title: "NFL Huddle for 100", client: "NFL Network", category: "Documentary",
+        role: "Cinematographer",
+        description: "NFL legends, players and rookies give back across Nashville during the 2019 NFL Draft, from packing meals to visiting schools.",
+        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo")
+      }),
+      film({
+        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Commercial / Branded series",
+        role: "Cinematographer",
+        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
+        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
+        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
+        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
+      }),
+      film({
+        id: "bh-x-google", title: "B&H x Google", client: "Google", category: "Commercial",
+        role: "Cinematographer",
+        description: "A 30-second B&H spot for Google Home and the Google Assistant, with photographer Peter Hurley.",
+        image: "assets/images/bh-x-google-preview.webp?v=20261209x",
+        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "esc", title: "ESC", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "With only 24 hours to prevent a mass shooting from happening, a woman fights for redemption and survival against the notorious hate group she accidentally created.",
+        image: "assets/images/esc.webp?v=20261209i",
+        links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt29844510/" }]
+      }),
+      film({
+        id: "nick-jonas-last-year-was-complicated", title: "Last Year Was Complicated", client: "Nick Jonas", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
+        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw")
+      }),
+      film({
+        id: "prps-autumn", title: "PRPS Autumn: Director's Cut", client: "PRPS", category: "Commercial",
+        role: "Cinematographer / Editor",
+        description: "PRPS's autumn campaign film, shot around New York, with creative direction by Tim Georgeson.",
+        image: "assets/images/prps-autumn-preview.webp?v=20261209w",
+        video: hosted("prps-autumn-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
+        role: "Cinematographer",
+        description: "CADE's official music video for Warning Sign, released by Spinnin' Records in 2018.",
+        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk")
+      })
+    ],
+
+    campaigns: [
+      campaign({
+        id: "apple-iphone", title: "Shot on iPhone: Film Techniques", client: "Apple / Black Coffee", category: "Commercial campaign",
+        role: "Creative Direction & Technical Direction",
+        description: "Cinematic lighting and deliberate camera movement, explored through the iPhone camera.",
+        image: "assets/images/apple-iphone.webp",
+        url: "https://www.blackcoff.ee/#/apple-iphone-1/",
+        details: ["Commercial and digital series", "Production: Black Coffee Productions", "Lighting, camera movement, and practical film techniques"]
+      }),
+      campaign({
+        id: "swarovski-ariana", title: "Ariana Grande Capsule Collection", client: "Swarovski", category: "Fashion campaign",
+        role: "Art Direction",
+        description: "Jewelry, candy-colored sets, and a playful world built around Ariana Grande.",
+        image: "assets/images/swarovski-ariana.webp", url: ytLink("fOgAI_gHr_U"),
+        details: ["Global summer campaign", "Capsule collection launch", "Art direction"]
+      }),
+      campaign({
+        id: "khalid-xr", title: "Nah: Immersive VR", client: "Google / Samsung", category: "Spatial experience",
+        role: "Creative Producer & VR Cinematographer",
+        description: "An immersive music experience joining spatial cinematography with custom tools for reviewing stereoscopic footage.",
+        image: "assets/images/khalid-xr.webp", url: ytLink("8RtgEpz_wa8"),
+        details: ["Music experience featuring Khalid", "Creative production and VR cinematography", "VR Live-View tooling for in-headset review"]
+      }),
+      campaign({
+        id: "johnnie-walker", title: "Jingle Bells", client: "Johnnie Walker", category: "Holiday campaign",
+        role: "Creative Director",
+        description: "Tabletop drinks photography meets festive light and movement.",
+        image: "assets/images/johnnie-walker.webp", url: "https://www.unreasonablestudios.com/johnny-walker-jingle-bells",
+        details: ["Diageo / Unreasonable Studios", "Holiday broadcast campaign"]
+      }),
+      campaign({
+        id: "vans-off-the-wall", title: "Off The Wall", client: "Vans", category: "Brand campaign",
+        role: "Creative Director",
+        description: "Skate motion, expressive framing, and the energy of street culture.",
+        image: "assets/images/vans-off-the-wall.webp", url: "https://www.unreasonablestudios.com/vans-off-the-wall",
+        details: ["Unreasonable Studios", "Skate and street culture campaign"]
+      }),
+      campaign({
+        id: "dont-mess-with-texas", title: "Don't Mess With Texas", client: "TxDOT / Black Coffee", category: "Broadcast campaign",
+        role: "Art Direction",
+        description: "Ethan Hawke, Texas iconography, and a little deadpan humor.",
+        image: "assets/images/dont-mess-with-texas.webp",
+        url: "https://www.blackcoff.ee/#/dmwtethanhawke/", details: ["Featuring Ethan Hawke", "60-second broadcast campaign"]
+      }),
+      campaign({
+        id: "don-julio", title: "Heritage Campaign", client: "Don Julio", category: "Spirits campaign",
+        role: "Creative Director",
+        description: "Warm earth tones and tactile imagery drawn from blue agave heritage.",
+        image: "assets/images/don-julio.webp", url: "https://www.unreasonablestudios.com/don-julio",
+        details: ["Diageo / Unreasonable Studios", "Luxury spirits campaign"]
+      }),
+      campaign({
+        id: "ed-sheeran", title: "Mathematics Tour", client: "Ed Sheeran", category: "Tour visuals",
+        role: "Visual Producer",
+        description: "Promotional creative and screen visuals for a stadium stage seen from every angle.",
+        image: "assets/images/ed-sheeran.webp",
+        url: "https://www.blackcoff.ee/#/ed-sheeran/", details: ["Black Coffee", "Stadium tour visual package", "Circular, 360-degree stage geometry"]
+      }),
+      campaign({
+        id: "blink-182", title: "Tour Checkup", client: "Blink-182", category: "Tour promo",
+        role: "Creative Direction",
+        description: "Travis Barker in a tour announcement with clinical satire and pop-punk irreverence.",
+        image: "assets/images/blink-182.webp",
+        url: "https://www.blackcoff.ee/#/blink-182/", details: ["Live Nation / GTC", "Tour announcement promo"]
+      }),
+      campaign({
+        id: "tidal-brooklyn", title: "Tidal X Brooklyn", client: "Tidal / Roc Nation", category: "Concert campaign",
+        role: "Visual Producer",
+        description: "Visual identity and commercial integration for an arena benefit concert.",
+        image: "assets/images/tidal-brooklyn.webp",
+        url: "https://www.blackcoff.ee/#/tidal-x-brooklyn/", details: ["Barclays Center", "Concert visual campaign"]
+      }),
+      campaign({
+        id: "olympic-handover", title: "Paris to LA28", client: "IOC / NBC / LA28", category: "Global broadcast",
+        role: "Aerial & Action Cinematographer / Technical Producer",
+        description: "Action photography and technical production for the Olympic handover featuring Tom Cruise.",
+        image: "assets/images/olympic-handover.webp", url: ytLink("REVLVw3L5B4"),
+        details: ["Paris 2024 Closing Ceremony", "Aerial and action camera work", "Technical production"]
+      })
+    ],
+
+    projects: [
+      project({
+        id: "somnora", title: "Somnora", category: "Personal AI companion", role: "Founder, design & development", status: "App Store",
+        description: "A companion for nights and the days they shape. Dreams, mood, sleep, and reflection come together in an ongoing conversation with Nora.",
+        image: "assets/images/somnora.webp", url: "https://somnora.app/",
+        links: [{ label: "Visit Somnora", url: "https://somnora.app/" }],
+        details: ["Memory with inspectable sources", "Read-only HealthKit context", "Consent before optional actions", "iPhone and Apple Watch"],
+        stack: ["SwiftUI", "HealthKit", "Cloud Run"]
+      }),
+      project({
+        id: "manifold", title: "Manifold", category: "GPU orchestration", status: "Open source",
+        description: "A local cockpit for cloud GPUs. Launch machines, run durable jobs, serve models, and bring the work home before shutting things down.",
+        image: "assets/images/manifold.svg", url: "https://github.com/Somnora/Manifold",
+        links: [{ label: "GitHub", url: "https://github.com/Somnora/Manifold" }],
+        details: ["Shared controls for dashboard, desktop, and agents", "Budget and concurrency limits", "Durable jobs and output recovery"],
+        stack: ["Python", "FastAPI", "Next.js", "Tauri"]
+      }),
+      project({
+        id: "agentic", title: "Agentic", category: "Agent-native commerce", status: "Research / working title",
+        description: "Product discovery that keeps its evidence visible. Merchant publishing and a separate WebMCP research demo explore how people and agents can understand an offer.",
+        image: "assets/images/agentic.webp", url: "https://agentic-webmcp.somnora.workers.dev/",
+        links: [{ label: "Research demo", url: "https://agentic-webmcp.somnora.workers.dev/" }, { label: "GitHub", url: "https://github.com/Somnora/agentic-webmcp" }],
+        details: ["Merchant-authorized Shopify publishing", "Separate public WebMCP research build", "Field-level sources and freshness", "Human-controlled merchant handoff"],
+        stack: ["TypeScript", "Cloudflare Workers", "Shopify", "WebMCP"]
+      }),
+      project({
+        id: "warden", title: "Warden", category: "Agent governance", status: "In development",
+        description: "A control plane for agents working with cloud infrastructure. Policy, spending limits, human approvals, and audit evidence sit between a request and an action.",
+        image: "assets/images/warden.webp", url: "https://github.com/Somnora/Warden",
+        links: [{ label: "GitHub", url: "https://github.com/Somnora/Warden" }],
+        details: ["Policy checks before provider execution", "Durable human approval workflows", "Bounded missions and teardown deadlines", "Verifiable audit records"],
+        stack: ["Python", "Google ADK", "FastAPI", "Firestore"]
+      }),
+      project({
+        id: "callsheet-companion", title: "Callsheet Companion", category: "Tools for film crew", status: "App Store",
+        description: "Built around the real rhythm of freelance crew life. Shoot days become invoices, overtime gets calculated, and the paperwork stays with the job.",
+        image: "assets/images/callsheet.webp", url: "https://somnora.app/callsheet-companion/",
+        links: [{ label: "Product page", url: "https://somnora.app/callsheet-companion/" }],
+        details: ["Production, time, rates, and expenses", "Invoices, time cards, and work-history CVs", "Local records and optional CloudKit sync"],
+        stack: ["SwiftUI", "SwiftData", "CloudKit"]
+      }),
+      project({
+        id: "setview", title: "SetView", category: "AR previsualization", status: "Open source",
+        description: "Find the shot before the crew arrives. Block virtual actors, test lenses, and plan lighting inside the actual location through a headset.",
+        image: "assets/images/setview.webp", url: "https://github.com/Somnora/Set-View",
+        links: [{ label: "GitHub", url: "https://github.com/Somnora/Set-View" }],
+        details: ["Actor blocking and scene timing", "Virtual cameras with filmback and lens controls", "Lighting plans and shot-list exports"],
+        stack: ["WebXR", "Three.js", "TypeScript"]
+      }),
+      project({
+        id: "today-in-time", title: "Today In Time", category: "Daily almanac", status: "App Store",
+        description: "A handful of sourced stories from this date in history. A small daily reading ritual with room for curiosity, a different tone, and a second look.",
+        image: "assets/images/today.webp", url: "https://somnora.app/portfolio/projects/today-in-time/",
+        links: [{ label: "Product page", url: "https://somnora.app/portfolio/projects/today-in-time/" }, { label: "GitHub", url: "https://github.com/Somnora/Today" }],
+        details: ["Sourced editorial records", "Offline reading and saved stories", "Quizzes and a daily widget"],
+        stack: ["SwiftUI", "WidgetKit", "Local JSON"]
+      }),
+      project({
+        id: "squadsync", title: "SquadSync", category: "Gaming together", status: "In development",
+        description: "Turn a group-chat maybe into a session. Plans, ready checks, expiring invites, and a one-tap rematch keep the group moving.",
+        image: "assets/images/squadsync.webp", url: "https://somnora.app/SquadSync/",
+        links: [{ label: "Product page", url: "https://somnora.app/SquadSync/" }],
+        details: ["Sessions, squads, and expiring invites", "Ready checks and presence", "Run It Back rematches"],
+        stack: ["SwiftUI", "FastAPI", "PostgreSQL", "Redis"]
+      }),
+      project({
+        id: "homeplate", title: "HomePlate", category: "Friend availability", status: "In development",
+        description: "A small signal to your friends: available, maybe, or busy. Add a little context, let it expire, and leave the permanent feed behind.",
+        image: "assets/images/homeplate.webp",
+        details: ["Friends connected through explicit codes", "Expiring availability posts", "Lightweight waves and notifications"],
+        stack: ["SwiftUI", "Firebase", "Firestore"]
+      }),
+      project({
+        id: "cosmo-trader", title: "Cosmo Trader", category: "Astrology & markets", status: "Open source",
+        description: "Real market charts with a playful cosmic overlay. Moon phases, zodiac profiles, and retrograde windows are entertainment, never a trading signal.",
+        image: "assets/images/cosmo.webp", url: "https://github.com/Somnora/Cosmo-Trader",
+        links: [{ label: "GitHub", url: "https://github.com/Somnora/Cosmo-Trader" }],
+        details: ["Market data and portfolio tracking", "Deterministic moon phases and transit windows", "Entertainment-only framing; no trade execution"],
+        stack: ["SwiftUI", "WidgetKit", "FastAPI", "Firebase"]
+      }),
+      project({
+        id: "locked", title: "Locked", category: "Virtual camera", status: "In development",
+        description: "A camera that feels operated, even when it never moves. Subject tracking, patient reframing, and deliberate camera moves turn a static webcam into a local virtual camera.",
+        image: null,
+        details: ["Local Windows camera pipeline", "Subject lock and motion smoothing", "Hotkey, voice, and audio triggers", "OBS Virtual Camera output"],
+        stack: ["Python", "MediaPipe", "OBS"]
+      })
+    ]
+  };
+}());

@@ -53,7 +53,9 @@ for (const file of htmlFiles) {
   const description = capture(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
   const robots = capture(html, /<meta\s+name=["']robots["']\s+content=["']([^"']*)["']/i).toLowerCase();
   const canonical = capture(html, /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
-  const noindex = robots.includes("noindex");
+  // A page whose canonical URL is on another site is a mirror (portfolio/index.html): that site carries its SEO.
+  const mirrored = Boolean(canonical) && !canonical.startsWith("https://somnora.app/");
+  const noindex = robots.includes("noindex") || mirrored;
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
 
   if (!title) errors.push(`${label}: missing title`);
