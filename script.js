@@ -135,12 +135,12 @@ details.forEach((targetDetail) => {
    one per button location, so the page's job is measurable. If the
    analytics script is blocked or absent, taps just work untracked. */
 document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[href*="apps.apple.com"]');
+  const link = e.target.closest('a[href*="apps.apple.com"], a[data-notify]');
   if (!link || !window.goatcounter || typeof window.goatcounter.count !== 'function') return;
   const spot = link.dataset.track || 'page';
   window.goatcounter.count({
-    path: 'appstore-' + spot,
-    title: 'App Store tap: ' + spot,
+    path: (link.hasAttribute('data-notify') ? 'notify-' : 'appstore-') + spot,
+    title: (link.hasAttribute('data-notify') ? 'Notify tap: ' : 'App Store tap: ') + spot,
     event: true
   });
 });
