@@ -1,3 +1,6 @@
 .DS_Store
 screenshots/
 *-this-session-is-being-continued-*.txt
+# Firebase CLI debug logs (they carry the signed-in account email and local paths)
+*-debug.log
+firebase-debug.*.log
